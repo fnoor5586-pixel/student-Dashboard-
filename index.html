@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Dashboard</h2>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active" data-section="dashboard"><span class="nav-icon">📊</span> Dashboard</a></li>
+                <li><a href="#" class="nav-item" data-section="students"><span class="nav-icon">👨‍🎓</span> Students</a></li>
+                <li><a href="#" class="nav-item" data-section="clock"><span class="nav-icon">⏰</span> Clock</a></li>
+                <li><a href="#" class="nav-item" data-section="timer"><span class="nav-icon">⏳</span> Timer</a></li>
+                <li><a href="#" class="nav-item" data-section="counter"><span class="nav-icon">🔢</span> Counter</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1 id="section-title">Dashboard</h1>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Search students...">
+                    </div>
+                </div>
+            </header>
+
+            <section id="dashboard" class="section active">
+                <div class="metrics-grid">
+                    <div class="card metric-card">
+                        <h3>Total Students</h3>
+                        <p class="metric-value" id="total-students">0</p>
+                    </div>
+                    <div class="card metric-card">
+                        <h3>Average Grade</h3>
+                        <p class="metric-value" id="avg-grade">0%</p>
+                    </div>
+                    <div class="card metric-card">
+                        <h3>Active Courses</h3>
+                        <p class="metric-value" id="active-courses">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="students" class="section">
+                <div class="card">
+                    <h2>Add New Student</h2>
+                    <form id="student-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="age">Age</label>
+                                <input type="number" id="age" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="course">Course</label>
+                                <input type="text" id="course" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="grade">Grade (%)</label>
+                                <input type="number" id="grade" min="0" max="100" required>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn btn-primary">Add Student</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h2>Student List</h2>
+                    <div class="table-container">
+                        <table id="student-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Course</th>
+                                    <th>Grade</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-tbody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <button id="clear-all" class="btn btn-danger">Clear All Students</button>
+                </div>
+            </section>
+
+            <section id="clock" class="section">
+                <div class="card">
+                    <h2>Digital Clock</h2>
+                    <div class="clock-display">
+                        <div class="time" id="clock-time">00:00:00</div>
+                        <div class="date" id="clock-date">Loading...</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="timer" class="section">
+                <div class="card">
+                    <h2>Study Timer</h2>
+                    <div class="timer-display" id="timer-display">00:00</div>
+                    <div class="timer-info">Sessions: <span id="sessions-count">0</span></div>
+                    <div class="timer-controls">
+                        <button id="timer-start" class="btn btn-primary">Start</button>
+                        <button id="timer-pause" class="btn btn-secondary">Pause</button>
+                        <button id="timer-reset" class="btn btn-danger">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="counter" class="section">
+                <div class="card">
+                    <h2>Auto Counter</h2>
+                    <div class="counter-display" id="counter-value">0</div>
+                    <div class="counter-controls">
+                        <button id="counter-increment" class="btn btn-primary">+</button>
+                        <button id="counter-auto-toggle" class="btn btn-secondary">Auto: Off</button>
+                        <button id="counter-decrement" class="btn btn-primary">-</button>
+                    </div>
+                    <button id="counter-reset" class="btn btn-danger">Reset</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Student Details</h2>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <script src="java.js"></script>
+</body>
+</html>
